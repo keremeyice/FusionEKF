@@ -14,7 +14,12 @@ void KalmanFilter::predict(const Eigen::MatrixXd& F,
 void KalmanFilter::update(const Eigen::VectorXd& z,
                           const Eigen::MatrixXd& H,
                           const Eigen::MatrixXd& R) {
-  const Eigen::VectorXd y = z - H * x_;
+  update_with_innovation(z - H * x_, H, R);
+}
+
+void KalmanFilter::update_with_innovation(const Eigen::VectorXd& y,
+                                          const Eigen::MatrixXd& H,
+                                          const Eigen::MatrixXd& R) {
   const Eigen::MatrixXd S = H * P_ * H.transpose() + R;
   const Eigen::MatrixXd K = P_ * H.transpose() * S.inverse();
   x_ = x_ + K * y;

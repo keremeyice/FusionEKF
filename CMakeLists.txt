@@ -21,6 +21,7 @@ include(Dependencies)     # Eigen3::Eigen, GTest::gtest_main
 add_library(fusion_core
   src/filter/kalman_filter.cpp
   src/models/constant_velocity_2d.cpp
+  src/models/range_2d.cpp
   src/sim/circle_simulator.cpp
   src/io/results_csv.cpp
 )
@@ -41,6 +42,11 @@ add_executable(car_2d_demo apps/car_2d_demo.cpp)
 target_link_libraries(car_2d_demo PRIVATE fusion::core)
 fusion_configure_target(car_2d_demo)
 set_target_properties(car_2d_demo PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/apps)
+
+add_executable(beacons_2d_demo apps/beacons_2d_demo.cpp)
+target_link_libraries(beacons_2d_demo PRIVATE fusion::core)
+fusion_configure_target(beacons_2d_demo)
+set_target_properties(beacons_2d_demo PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/apps)
 
 # ---- Tests ----------------------------------------------------------------
 if(FUSION_BUILD_TESTS)

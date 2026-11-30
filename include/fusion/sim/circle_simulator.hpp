@@ -9,6 +9,8 @@
 #include <optional>
 #include <vector>
 
+#include "fusion/models/range_2d.hpp"
+
 namespace fusion {
 
 /// Settings for one simulation run. Every field has a sensible default, so
@@ -21,6 +23,8 @@ struct CircleConfig {
   double duration = 60.0;       ///< total time [s]
   int gnss_every_n_steps = 2;   ///< GNSS rate: every 2 steps of 0.1 s = 5 Hz
   double gnss_std = 3.0;        ///< GNSS noise, per axis [m]
+  std::vector<Beacon> beacons;  ///< beacons to measure ranges to (none by default)
+  double range_std = 1.0;       ///< range noise [m]
   unsigned int seed = 42;       ///< random seed: same seed -> same noise
 };
 
@@ -39,6 +43,9 @@ struct SimStep {
   double true_vx = 0.0;
   double true_vy = 0.0;
   std::optional<GnssFix> gnss;  ///< empty on steps without a GNSS fix
+  /// One noisy range per beacon (same order as config.beacons). Present on the
+  /// same steps as the GNSS fix, and only if config.beacons is not empty.
+  std::optional<std::vector<double>> ranges;
 };
 
 /// Runs the simulation. Returns one SimStep for each time
@@ -51,6 +58,10 @@ struct SimStep {
 ///
 /// A GNSS fix is added on steps 0, n, 2n, ... (n = gnss_every_n_steps):
 /// the true position plus normal noise with standard deviation gnss_std.
+///
+/// If config.beacons is not empty, the same steps also get ranges: for each
+/// beacon, the true distance plus normal noise with standard deviation
+/// range_std. (The GNSS noise is drawn first, then the ranges.)
 std::vector<SimStep> simulate_circle(const CircleConfig& config);
 
 }  // namespace fusion

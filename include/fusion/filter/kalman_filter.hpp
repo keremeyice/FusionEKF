@@ -32,6 +32,16 @@ class KalmanFilter {
   ///   P = (I − K H) P
   void update(const Eigen::VectorXd& z, const Eigen::MatrixXd& H, const Eigen::MatrixXd& R);
 
+  /// Update step when the caller has already computed the innovation y.
+  /// This is what an EXTENDED Kalman filter (EKF) uses: the measurement
+  /// function h(x) is nonlinear, so the caller computes
+  ///   y = z − h(x)              (with the real, nonlinear h)
+  ///   H = ∂h/∂x                 (the Jacobian, evaluated at the current x)
+  /// and the rest is exactly the linear Kalman filter:
+  ///   S = H P Hᵀ + R,   K = P Hᵀ S⁻¹,   x = x + K y,   P = (I − K H) P
+  void update_with_innovation(const Eigen::VectorXd& y, const Eigen::MatrixXd& H,
+                              const Eigen::MatrixXd& R);
+
   /// Read-only access to the current estimate.
   const Eigen::VectorXd& state() const { return x_; }
   const Eigen::MatrixXd& covariance() const { return P_; }

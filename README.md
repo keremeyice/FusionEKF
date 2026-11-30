@@ -45,8 +45,9 @@ Error state, expressed in ECEF:
 
 - [x] Build system: CMake presets, warnings as errors, ASan/UBSan, GoogleTest
 - [x] Linear Kalman filter core + 1D constant-velocity demo
-- [ ] 2D circle simulator, CSV output and plotting
-- [ ] EKF with range measurements; 2D pseudoranges with receiver clock states
+- [x] 2D circle simulator, CSV output and plotting
+- [ ] EKF with range measurements to known beacons, Jacobians verified by finite differences
+- [ ] 2D pseudoranges with receiver clock bias and drift states
 - [ ] 2D IMU-driven propagation, wheel speed and non-holonomic constraints
 - [ ] SO(3) / quaternion utilities
 - [ ] Sensor time types and a time-ordered sample buffer
